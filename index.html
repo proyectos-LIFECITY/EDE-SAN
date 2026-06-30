@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visor de Planos</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- importmap para cargar Three.js y sus addons como módulos ES -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- PANEL DE PLANOS — siempre visible, nunca se oculta -->
+    <aside id="sidebar">
+      <div class="sidebar-head">
+        <h1 id="project-title">Planos</h1>
+        <span id="sheet-count" class="muted"></span>
+      </div>
+      <input id="search" type="search" placeholder="Buscar plano…" autocomplete="off" />
+      <ul id="sheet-list" role="listbox" aria-label="Lista de planos"></ul>
+      <div class="sidebar-foot muted" id="project-meta"></div>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main id="content">
+      <div id="toolbar">
+        <div class="tb-group">
+          <button id="prev" title="Plano anterior" aria-label="Anterior">‹</button>
+          <span id="sheet-label" class="sheet-label">—</span>
+          <button id="next" title="Plano siguiente" aria-label="Siguiente">›</button>
+        </div>
+        <div class="tb-group">
+          <button id="zoom-out" title="Alejar">−</button>
+          <span id="zoom-level">100%</span>
+          <button id="zoom-in" title="Acercar">＋</button>
+          <button id="zoom-fit" title="Ajustar a la ventana">Ajustar</button>
+        </div>
+        <div class="tb-group tb-right">
+          <button id="btn-3d" class="primary" title="Abrir el modelo 3D (vista por defecto de Revit)">Ver 3D</button>
+        </div>
+      </div>
+
+      <!-- Vista PDF -->
+      <section id="pdf-stage" class="stage" tabindex="0">
+        <div id="pdf-scroll">
+          <div id="page-container">
+            <canvas id="pdf-canvas"></canvas>
+            <div id="annotation-layer" class="annotation-layer"></div>
+          </div>
+        </div>
+        <div id="pdf-loading" class="overlay-msg">Cargando…</div>
+      </section>
+
+      <!-- Vista 3D -->
+      <section id="model-stage" class="stage" hidden>
+        <button id="btn-back" class="back-btn" title="Volver al plano anterior">‹ Volver al plano</button>
+        <div id="model-info" class="model-info"></div>
+        <div id="model-canvas-wrap"></div>
+        <div id="model-loading" class="overlay-msg">Cargando modelo 3D…</div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js?v=9"></script>
+</body>
+</html>

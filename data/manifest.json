@@ -1,0 +1,38 @@
+{
+  "project": "Proyecto Demo — Edificio",
+  "exportedAt": "2026-06-29",
+  "pdf": "data/planos.pdf",
+  "model": "data/model.glb",
+  "sheets": [
+    {
+      "id": "G001",
+      "number": "G-001",
+      "name": "Índice de Planos",
+      "page": 1
+    },
+    {
+      "id": "A101",
+      "number": "A-101",
+      "name": "Planta Baja",
+      "page": 2
+    },
+    {
+      "id": "A102",
+      "number": "A-102",
+      "name": "Planta Primera",
+      "page": 3
+    },
+    {
+      "id": "A201",
+      "number": "A-201",
+      "name": "Alzados",
+      "page": 4
+    },
+    {
+      "id": "A301",
+      "number": "A-301",
+      "name": "Sección Transversal",
+      "page": 5
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --panel-2: #1e222b;
+  --line: #2a2f3a;
+  --text: #e6e8ec;
+  --muted: #8a90a0;
+  --accent: #3b82f6;
+  --accent-2: #2563eb;
+  --stage: #545b66;
+  --sidebar-w: 300px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+#app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  height: 100vh;
+}
+
+/* ---------- SIDEBAR (panel de planos, siempre visible) ---------- */
+#sidebar {
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.sidebar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 16px 16px 8px;
+}
+.sidebar-head h1 { font-size: 16px; margin: 0; font-weight: 600; }
+#search {
+  margin: 4px 12px 8px;
+  padding: 8px 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+}
+#search:focus { outline: none; border-color: var(--accent); }
+
+#sheet-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 8px 16px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+.sheet-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.sheet-item:hover { background: var(--panel-2); }
+.sheet-item.active {
+  background: var(--panel-2);
+  border-color: var(--accent);
+}
+.sheet-item .num { font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+.sheet-item.active .num { color: var(--accent); }
+.sheet-item .name { font-size: 13px; font-weight: 500; }
+.sidebar-foot { padding: 10px 16px; border-top: 1px solid var(--line); font-size: 11px; }
+.muted { color: var(--muted); }
+
+/* ---------- CONTENT ---------- */
+#content { display: flex; flex-direction: column; min-width: 0; }
+
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.tb-group { display: flex; align-items: center; gap: 6px; }
+.tb-right { margin-left: auto; }
+.sheet-label { font-size: 13px; min-width: 160px; text-align: center; font-weight: 500; }
+#zoom-level { font-size: 12px; color: var(--muted); width: 44px; text-align: center; }
+
+button {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 6px 11px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1;
+}
+button:hover { border-color: var(--accent); }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: var(--accent-2); border-color: var(--accent-2); color: #fff; font-weight: 600; }
+button.primary:hover { background: var(--accent); }
+
+/* ---------- STAGE (PDF / 3D) ---------- */
+.stage { position: relative; flex: 1; min-height: 0; background: var(--stage); }
+#pdf-scroll { position: absolute; inset: 0; overflow: auto; padding: 24px; }
+#page-container { position: relative; margin: 0 auto; width: max-content; box-shadow: 0 6px 30px rgba(0,0,0,.4); }
+#pdf-canvas { display: block; }
+
+/* Capa de anotaciones / enlaces internos del PDF */
+.annotation-layer { position: absolute; inset: 0; }
+.annotation-layer .linkAnnotation {
+  position: absolute;
+  cursor: pointer;
+  border-radius: 2px;
+  background: rgba(59,130,246,.12);
+  outline: 1px solid rgba(59,130,246,.45);
+  transition: background .12s;
+}
+.annotation-layer .linkAnnotation:hover { background: rgba(59,130,246,.30); }
+
+.overlay-msg {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  background: rgba(0,0,0,.6);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.overlay-msg[hidden] { display: none; }
+
+/* ---------- 3D ---------- */
+#model-canvas-wrap { position: absolute; inset: 0; }
+#model-canvas-wrap canvas { display: block; }
+.back-btn {
+  position: absolute;
+  top: 14px; left: 14px;
+  z-index: 5;
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: #fff;
+  font-weight: 600;
+  padding: 8px 14px;
+}
+.back-btn:hover { background: var(--accent); }
+.model-info {
+  position: absolute;
+  top: 14px; right: 14px;
+  z-index: 5;
+  background: rgba(0,0,0,.55);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
