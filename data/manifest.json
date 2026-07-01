@@ -1,38 +1,13 @@
 {
-  "project": "Proyecto Demo — Edificio",
-  "exportedAt": "2026-06-29",
+  "project": "Edificio 4 - UAJC",
+  "exportedAt": "2026-06-30 22:54",
   "pdf": "data/planos.pdf",
   "model": "data/model.glb",
   "sheets": [
-    {
-      "id": "G001",
-      "number": "G-001",
-      "name": "Índice de Planos",
-      "page": 1
-    },
-    {
-      "id": "A101",
-      "number": "A-101",
-      "name": "Planta Baja",
-      "page": 2
-    },
-    {
-      "id": "A102",
-      "number": "A-102",
-      "name": "Planta Primera",
-      "page": 3
-    },
-    {
-      "id": "A201",
-      "number": "A-201",
-      "name": "Alzados",
-      "page": 4
-    },
-    {
-      "id": "A301",
-      "number": "A-301",
-      "name": "Sección Transversal",
-      "page": 5
-    }
+    {"id": "ELEC-001", "number": "ELEC-001", "name": "PLANTA ELÉCTRICA PRIMER PISO", "page": 1},
+    {"id": "ELEC-003", "number": "ELEC-003", "name": "PLANTA ELÉCTRICA SEGUNDO PISO", "page": 2},
+    {"id": "ELEC-005", "number": "ELEC-005", "name": "PLANTA ELÉCTRICA TERCER PISO", "page": 3},
+    {"id": "ELEC-007", "number": "ELEC-007", "name": "PLANTA ELÉCTRICA CUARTO PISO", "page": 4},
+    {"id": "ELEC-009", "number": "ELEC-009", "name": "PLANTA ELÉCTRICA QUINTO NIVEL LOSA TÉCNICA", "page": 5}
   ]
 }
