@@ -1,13 +1,23 @@
 {
-  "project": "Edificio 4 - UAJC",
-  "exportedAt": "2026-06-30 22:54",
+  "project": "Piazza",
+  "exportedAt": "2026-07-02 16:34",
   "pdf": "data/planos.pdf",
   "model": "data/model.glb",
   "sheets": [
-    {"id": "ELEC-001", "number": "ELEC-001", "name": "PLANTA ELÉCTRICA PRIMER PISO", "page": 1},
-    {"id": "ELEC-003", "number": "ELEC-003", "name": "PLANTA ELÉCTRICA SEGUNDO PISO", "page": 2},
-    {"id": "ELEC-005", "number": "ELEC-005", "name": "PLANTA ELÉCTRICA TERCER PISO", "page": 3},
-    {"id": "ELEC-007", "number": "ELEC-007", "name": "PLANTA ELÉCTRICA CUARTO PISO", "page": 4},
-    {"id": "ELEC-009", "number": "ELEC-009", "name": "PLANTA ELÉCTRICA QUINTO NIVEL LOSA TÉCNICA", "page": 5}
+    {"id": "S-01", "number": "S-01", "name": "RED SANITARIA - PISO 1", "page": 1},
+    {"id": "S-02", "number": "S-02", "name": "RED SANITARIA - PISO 1 Mezzanine", "page": 2},
+    {"id": "S-03", "number": "S-03", "name": "RED SANITARIA - PISO 2", "page": 3},
+    {"id": "S-04", "number": "S-04", "name": "RED SANITARIA - PISO 3", "page": 4},
+    {"id": "S-05", "number": "S-05", "name": "RED SANITARIA - PISO 4", "page": 5},
+    {"id": "S-06", "number": "S-06", "name": "RED SANITARIA - PISO 5", "page": 6},
+    {"id": "S-07", "number": "S-07", "name": "RED SANITARIA - PISO 6", "page": 7},
+    {"id": "S-08 1", "number": "S-08 1", "name": "RED SANITARIA - PISO 7", "page": 8},
+    {"id": "S-14 1", "number": "S-14 1", "name": "RED SANITARIA - PISO 1 - DETALLES", "page": 9},
+    {"id": "S-14 2", "number": "S-14 2", "name": "RED SANITARIA - PISO 1 Mezzanine - DETALLES", "page": 10},
+    {"id": "S-15", "number": "S-15", "name": "RED SANITARIA - PISO 3 -DETALLES", "page": 11},
+    {"id": "S-16", "number": "S-16", "name": "RED SANITARIA - PISO 4 -DETALLES", "page": 12},
+    {"id": "S-20", "number": "S-20", "name": "RED SANITARIA - PISO 5 - DETALLES", "page": 13},
+    {"id": "S-21", "number": "S-21", "name": "RED SANITARIA - PISO 6 - DETALLES", "page": 14},
+    {"id": "S-22", "number": "S-22", "name": "RED SANITARIA - PISO 7 - DETALLES", "page": 15}
   ]
 }
